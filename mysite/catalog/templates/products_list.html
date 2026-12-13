@@ -4,6 +4,36 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Каталог товаров</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font: 18px/1.5 Arial, sans-serif;
+            color: white;
+            /* Угол задаёт направление перехода между цветами. */
+            background: linear-gradient(135deg, #ac343d, #40182e);
+        }
+        main { max-width: 1000px; margin: auto; padding: 24px; }
+        .products, .budget-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+        .products { list-style: none; padding: 0; align-items: stretch; }
+        .products li {
+            width: 220px;
+            max-width: 100%;
+            padding: 20px;
+            background: #510f23;
+            border-radius: 16px;
+            overflow-wrap: anywhere;
+        }
+        .products-name { display: block; font-weight: bold; }
+        .product-price { color: #ffd5a1; }
+        a { color: white; }
+    </style>
 </head>
 <body>
     <main>
