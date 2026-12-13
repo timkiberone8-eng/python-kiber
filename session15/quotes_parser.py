@@ -22,3 +22,6 @@ for card in cards:
 
 for line in lines:
     print(line)
+
+# Склеиваем строки через перенос. При повторном запуске файл обновится.
+(folder / "quotes.txt").write_text("\n".join(lines), encoding="utf-8")
