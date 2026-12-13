@@ -28,11 +28,24 @@
             padding: 20px;
             background: #510f23;
             border-radius: 16px;
+            /* По горизонтали, вниз, размытие, цвет с прозрачностью. */
+            box-shadow: 0 10px 24px rgba(32, 4, 17, 0.35);
+            border: 1px solid #b75f68;
             overflow-wrap: anywhere;
         }
         .products-name { display: block; font-weight: bold; }
         .product-price { color: #ffd5a1; }
         a { color: white; }
+        input, button {
+            max-width: 100%;
+            font: inherit;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 10px;
+        }
+        button { background: #ffd5a1; color: #40182e; cursor: pointer; }
+        button:hover { background: white; }
+        :focus-visible { outline: 3px solid white; outline-offset: 4px; }
     </style>
 </head>
 <body>
