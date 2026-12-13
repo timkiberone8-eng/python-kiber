@@ -8,6 +8,15 @@
 <body>
     <main>
         <h1>Каталог товаров</h1>
+        <!-- Форма остаётся на экране, даже если список пуст. -->
+        <form class="budget-form" method="get">
+            <label for="max-price">Цена до, ₽</label>
+            <!-- for совпадает с id, а name совпадает с ключом в request.GET. -->
+            <input id="max-price" name="max_price" type="number"
+                   min="0" max="999999" value="{{ max_price }}">
+            <button type="submit">Показать</button>
+            <a href="/">Сбросить</a>
+        </form>
         {% if error %}
             <p role="alert">{{ error }}</p>
         {% endif %}
