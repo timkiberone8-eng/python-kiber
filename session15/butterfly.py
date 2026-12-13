@@ -1,4 +1,3 @@
-# Найди последнюю строку ошибки. Как записано поле скорости в __init__?
 class Can_fly:
     def __init__(self, name, visota, skorost):
         self.__name = name
@@ -11,9 +10,11 @@ class Can_fly:
     def prizemlitsa(self):
         self.skorost = 0
         self.visota = 0
+
+# Везде пишем skorost так же, как при создании объекта.
 class Babochka(Can_fly):
     def vzlet(self):
-        if (self.sorost == 0 and self.visota == 0):
+        if (self.skorost == 0 and self.visota == 0):
             self.skorost= int(input("Введите скорость: "))
             self.visota= int(input("Введите высоту: "))
             if (self.skorost <= 0 or self.visota <= 0):
@@ -24,7 +25,7 @@ class Babochka(Can_fly):
         else:
             print(f'{self.__name} уже летит')
     def letet(self):
-        if (self.scorost == 0 and self.visota == 0):
+        if (self.skorost == 0 and self.visota == 0):
             print(f'{self.__name} не взлетел(а)')
         else:
             print(f'{self.__name} летит...')
