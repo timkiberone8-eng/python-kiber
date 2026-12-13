@@ -1,8 +1,10 @@
-# Занятие 15 · Бабочка, каталог Django и веб-парсинг
+# Занятие 15 · Практика ООП, каталог Django и веб-парсинг
 
 13 декабря 2026 · [Повторение фильтров](../session11/README.md) · [Цитаты](https://quotes.toscrape.com/) · [Таблица ЦБ](https://www.cbr.ru/currency_base/daily/)
 
 Нажми номер шага для просмотра изменений. Ссылки справа открывают полные файлы именно на этом шаге. Можно набирать код в своём проекте, оставаясь на текущей ветке. Если файл уже есть, добавляй только нужные строки.
+
+**Сегодня** · Бабочка → люди → роботы → юниты → каталог → цитаты. Шаги 10–12 с валютами оставим на следующую встречу.
 
 ## Б1–Б4 · Отладка бабочки
 
@@ -14,6 +16,36 @@
 | [Б2 · Исправляем две опечатки](https://github.com/timkiberone8-eng/python-kiber/commit/40461e2f0359d9832afbc03479e053a6cfed8536) | Введи 2 и 3. Какое имя теперь ищет Python? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/40461e2f0359d9832afbc03479e053a6cfed8536/session15/butterfly.py) |
 | [Б3 · Смотрим поля через vars](https://github.com/timkiberone8-eng/python-kiber/commit/eaa63e6603bad27cb1c938df5d028cde83be2659) | Сравни _Can_fly__name в выводе с _Babochka__name в ошибке. | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/eaa63e6603bad27cb1c938df5d028cde83be2659/session15/butterfly.py) |
 | [Б4 · Читаем имя через get_name()](https://github.com/timkiberone8-eng/python-kiber/commit/fdf13b0abeaf4ef98d28761bd8cf02ad33d1ea0d) | Почему родительский метод видит имя? Проверь повторный взлёт и посадку. | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/fdf13b0abeaf4ef98d28761bd8cf02ad33d1ea0d/session15/butterfly.py) |
+
+## Практика ООП
+
+[Условия трёх задач](../session13/PRACTICE.md) · Открывай файл из правой колонки. В каждой задаче продолжай один файл. Примеры запуска оставляй внизу, после всех классов. Перед запуском угадай вывод.
+
+Из папки session15 запускай по очереди python people.py, python robots.py и python units.py.
+
+### Л1–Л3 · Все мы люди
+
+| Изменения | Вопрос | Код |
+|---|---|---|
+| [Л1 · Создаём человека](https://github.com/timkiberone8-eng/python-kiber/commit/7d0a483f94ca2863f3eec80fead4ab6393c57153) | Как вывести другое имя без изменения класса? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/7d0a483f94ca2863f3eec80fead4ab6393c57153/session15/people.py) |
+| [Л2 · Добавляем студента](https://github.com/timkiberone8-eng/python-kiber/commit/fe5885bcce6b7553c05404800a7b00ab3c351555) | Какая строка исчезнет без super().introduce()? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/fe5885bcce6b7553c05404800a7b00ab3c351555/session15/people.py) |
+| [Л3 · Знакомим преподавателя с группой](https://github.com/timkiberone8-eng/python-kiber/commit/040175b0ccbd2fa6e27bd1934d1de569ab70342d) | Кто из троих напечатает только одну строку? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/040175b0ccbd2fa6e27bd1934d1de569ab70342d/session15/people.py) |
+
+### Р1–Р3 · Домашние роботы
+
+| Изменения | Вопрос | Код |
+|---|---|---|
+| [Р1 · Запускаем пылесос](https://github.com/timkiberone8-eng/python-kiber/commit/79c8bc7da492a9769feaca0f75506ea240457d2d) | Что выведет второй пылесос, если изменить мешок первого? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/79c8bc7da492a9769feaca0f75506ea240457d2d/session15/robots.py) |
+| [Р2 · Добавляем робота-охранника](https://github.com/timkiberone8-eng/python-kiber/commit/9105cfe0a1ad952a0dad1f3a75affb8254da9da7) | Почему одна команда даёт разные сообщения? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/9105cfe0a1ad952a0dad1f3a75affb8254da9da7/session15/robots.py) |
+| [Р3 · Отправляем робота в бассейн](https://github.com/timkiberone8-eng/python-kiber/commit/e50d0a07ba5090545326bbe8d117a28a98f1263f) | Почему три робота печатают четыре строки? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/e50d0a07ba5090545326bbe8d117a28a98f1263f/session15/robots.py) |
+
+### Ю1–Ю3 · Юниты
+
+| Изменения | Вопрос | Код |
+|---|---|---|
+| [Ю1 · Прячем здоровье внутри Unit](https://github.com/timkiberone8-eng/python-kiber/commit/c2944edecb8d4af58aacf7673b69bd3d917e66ce) | Сколько здоровья останется после вызова с числом 30? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/c2944edecb8d4af58aacf7673b69bd3d917e66ce/session15/units.py) |
+| [Ю2 · Меняем правило для Soldier](https://github.com/timkiberone8-eng/python-kiber/commit/19bd5daf761c0af1b09ee27483378cea6311cb99) | Кто сохранит 100, а у кого останется 70? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/19bd5daf761c0af1b09ee27483378cea6311cb99/session15/units.py) |
+| [Ю3 · Сравниваем три правила](https://github.com/timkiberone8-eng/python-kiber/commit/d056445cd47e6dbbe31f1caec5b7a85c304f4844) | Сначала предскажи результат для 30. Затем замени 30 на 60. | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/d056445cd47e6dbbe31f1caec5b7a85c304f4844/session15/units.py) |
 
 ## 01–05 · Каталог
 
