@@ -3,6 +3,11 @@ class Can_fly:
         self.__name = name
         self.visota = 0
         self.skorost = 0
+
+    # Имя записано в Can_fly. Здесь Python знает, как найти это поле.
+    def get_name(self):
+        return self.__name
+
     def vzlet(self):
         pass
     def letet(self):
@@ -13,6 +18,8 @@ class Can_fly:
 
 # Везде пишем skorost так же, как при создании объекта.
 class Babochka(Can_fly):
+    # Внутри Babochka запись self.__name ищет _Babochka__name.
+    # Родитель создал _Can_fly__name. Читаем его через унаследованный метод.
     def vzlet(self):
         if (self.skorost == 0 and self.visota == 0):
             self.skorost= int(input("Введите скорость: "))
@@ -21,22 +28,20 @@ class Babochka(Can_fly):
                 print("Ошибка. неверная скорость или высота")
                 super().prizemlitsa()
             else:
-                print(f'{self.__name} взлетел(а). скорость: {self.skorost}, Высота: {self.visota}')
+                print(f'{self.get_name()} взлетел(а). скорость: {self.skorost}, Высота: {self.visota}')
         else:
-            print(f'{self.__name} уже летит')
+            print(f'{self.get_name()} уже летит')
     def letet(self):
         if (self.skorost == 0 and self.visota == 0):
-            print(f'{self.__name} не взлетел(а)')
+            print(f'{self.get_name()} не взлетел(а)')
         else:
-            print(f'{self.__name} летит...')
+            print(f'{self.get_name()} летит...')
     def prizemlitsa(self):
         super().prizemlitsa()
-        print(f'{self.__name} прриземлился(приземлилась)')
+        print(f'{self.get_name()} приземлился(приземлилась)')
 
 
 babochka1 = Babochka("Бабочка Маша", 0, 0)
-# Посмотри, под каким именем сохранилось поле. Сравни с ошибкой ниже.
-print(vars(babochka1))
 babochka1.vzlet()
 babochka1.letet()
 babochka1.vzlet()
