@@ -1,11 +1,19 @@
 import csv
 from pathlib import Path
 
+import requests
 from bs4 import BeautifulSoup
 
 # Ищем HTML рядом с программой, даже если терминал открыт в другой папке.
 folder = Path(__file__).parent
-html = (folder / "rates.html").read_text(encoding="utf-8")
+# Для работы без сети поставь False. Дальше разбор одинаковый.
+online = True
+if online:
+    response = requests.get("https://www.cbr.ru/currency_base/daily/", timeout=8)
+    response.raise_for_status()  # Проверяем ответ до разбора страницы.
+    html = response.content.decode("utf-8")
+else:
+    html = (folder / "rates.html").read_text(encoding="utf-8")
 soup = BeautifulSoup(html, "html.parser")
 
 table = soup.find("table", class_="data")
