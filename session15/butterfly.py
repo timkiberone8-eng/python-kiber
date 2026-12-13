@@ -35,6 +35,8 @@ class Babochka(Can_fly):
 
 
 babochka1 = Babochka("Бабочка Маша", 0, 0)
+# Посмотри, под каким именем сохранилось поле. Сравни с ошибкой ниже.
+print(vars(babochka1))
 babochka1.vzlet()
 babochka1.letet()
 babochka1.vzlet()
