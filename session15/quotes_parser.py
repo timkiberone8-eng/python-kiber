@@ -9,5 +9,16 @@ soup = BeautifulSoup(html, "html.parser")
 
 # Одна карточка объединяет фразу и её автора.
 cards = soup.find_all("div", class_="quote")
-print(len(cards))
-print(cards[0])
+lines = []
+for card in cards:
+    # Ищем внутри текущей карточки, иначе пропуск сдвинет все имена.
+    text = card.find("span", class_="text").get_text(strip=True)
+    tag = card.find("small", class_="author")
+    if tag is None:
+        name = "Без автора"
+    else:
+        name = tag.get_text(strip=True)
+    lines.append(f"{text} — {name}")
+
+for line in lines:
+    print(line)
