@@ -1,8 +1,19 @@
-# Занятие 15 · Каталог Django и веб-парсинг
+# Занятие 15 · Бабочка, каталог Django и веб-парсинг
 
 13 декабря 2026 · [Повторение фильтров](../session11/README.md) · [Цитаты](https://quotes.toscrape.com/) · [Таблица ЦБ](https://www.cbr.ru/currency_base/daily/)
 
 Нажми номер шага для просмотра изменений. Ссылки справа открывают полные файлы именно на этом шаге. Можно набирать код в своём проекте, оставаясь на текущей ветке. Если файл уже есть, добавляй только нужные строки.
+
+## Б1–Б4 · Отладка бабочки
+
+Открой файл шага Б1. В учебном фрагменте оставлены родительский класс, бабочка и её вызовы. Первые три шага специально завершаются ошибкой. На каждом шаге сначала прочитай последнюю строку сообщения. С Б2 вводи скорость 2 и высоту 3 по очереди. В последней версии butterfly.py уже лежит решение.
+
+| Изменения | Вопрос | Код |
+|---|---|---|
+| [Б1 · Воспроизводим ошибку](https://github.com/timkiberone8-eng/python-kiber/commit/111a1a38739d2f3600cee2b1aad0e7e551d36714) | Как называется поле скорости в последней строке ошибки? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/111a1a38739d2f3600cee2b1aad0e7e551d36714/session15/butterfly.py) |
+| [Б2 · Исправляем две опечатки](https://github.com/timkiberone8-eng/python-kiber/commit/40461e2f0359d9832afbc03479e053a6cfed8536) | Введи 2 и 3. Какое имя теперь ищет Python? | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/40461e2f0359d9832afbc03479e053a6cfed8536/session15/butterfly.py) |
+| [Б3 · Смотрим поля через vars](https://github.com/timkiberone8-eng/python-kiber/commit/eaa63e6603bad27cb1c938df5d028cde83be2659) | Сравни _Can_fly__name в выводе с _Babochka__name в ошибке. | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/eaa63e6603bad27cb1c938df5d028cde83be2659/session15/butterfly.py) |
+| [Б4 · Читаем имя через get_name()](https://github.com/timkiberone8-eng/python-kiber/commit/fdf13b0abeaf4ef98d28761bd8cf02ad33d1ea0d) | Почему родительский метод видит имя? Проверь повторный взлёт и посадку. | [Открыть файл](https://github.com/timkiberone8-eng/python-kiber/blob/fdf13b0abeaf4ef98d28761bd8cf02ad33d1ea0d/session15/butterfly.py) |
 
 ## 01–05 · Каталог
 
