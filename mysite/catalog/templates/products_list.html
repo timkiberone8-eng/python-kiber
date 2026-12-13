@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог товаров</title>
+</head>
+<body>
+    <main>
+        <h1>Каталог товаров</h1>
+        {% if products %}
+            <ul class="products">
+                {% for product in products %}
+                    <li>
+                        <span class="products-name">{{ product.name }}</span>
+                        <span class="product-price">{{ product.price }} ₽</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Товаров не найдено.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
