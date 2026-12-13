@@ -15,6 +15,16 @@ class Unit:
         pass
 
 
+class Soldier(Unit):
+    def take_damage(self, damage):
+        # Как с именем бабочки, читаем поле через метод родителя.
+        self.set_hp(self.get_hp() - damage)
+
+
 unit = Unit()
-unit.take_damage(30)
-print(unit.get_hp())
+soldier = Soldier()
+
+# У всех одинаковый вызов, но правила задаёт каждый класс.
+for hero in [unit, soldier]:
+    hero.take_damage(30)
+    print(type(hero).__name__, hero.get_hp())
