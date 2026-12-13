@@ -8,6 +8,9 @@
 <body>
     <main>
         <h1>Каталог товаров</h1>
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
         {% if products %}
             <ul class="products">
                 {% for product in products %}
