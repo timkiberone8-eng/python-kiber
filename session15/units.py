@@ -21,10 +21,17 @@ class Soldier(Unit):
         self.set_hp(self.get_hp() - damage)
 
 
+class Citizen(Unit):
+    def take_damage(self, damage):
+        # У этого класса здоровье уменьшается вдвое быстрее.
+        self.set_hp(self.get_hp() - 2 * damage)
+
+
 unit = Unit()
 soldier = Soldier()
+citizen = Citizen()
 
 # У всех одинаковый вызов, но правила задаёт каждый класс.
-for hero in [unit, soldier]:
+for hero in [unit, soldier, citizen]:
     hero.take_damage(30)
     print(type(hero).__name__, hero.get_hp())
