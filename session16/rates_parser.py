@@ -22,5 +22,10 @@ if table is None:
 
 # tr — строка таблицы. В число строк входит и шапка.
 rows = table.find_all("tr")
-print(len(rows))
-print(rows[1])  # Первая валюта после шапки.
+for row in rows:
+    # В заголовке стоят th. Если ячеек td нет, переходим к следующей строке.
+    cells = row.find_all("td")
+    if not cells:
+        continue
+    print(cells)
+    break  # Для проверки достаточно одной строки.
