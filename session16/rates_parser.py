@@ -31,4 +31,8 @@ for row in rows:
     # Нумерация с нуля. Во второй ячейке код, в четвёртой название.
     code = cells[1].get_text(strip=True)
     name = cells[3].get_text(strip=True)
-    print(code, name)
+
+    # Количество единиц может содержать пробелы. В цене меняем запятую на точку.
+    units = int("".join(cells[2].get_text().split()))
+    price = float(cells[4].get_text(strip=True).replace(",", "."))
+    print(code, name, units, price)
