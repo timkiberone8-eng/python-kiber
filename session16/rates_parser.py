@@ -14,4 +14,4 @@ html = response.text
 
 # Разбираем строку HTML, чтобы искать элементы по тегам.
 soup = BeautifulSoup(html, "html.parser")
-print(soup.title)  # Показываем тег вместе с его содержимым.
+print(soup.title.get_text(strip=True))  # Убираем теги и пробелы по краям.
