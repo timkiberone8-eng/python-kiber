@@ -1,18 +1,21 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import requests
 from bs4 import BeautifulSoup
 
-# Получаем дату компьютера и записываем её в формате день.месяц.год.
 today = datetime.now()
-date = today.strftime("%d.%m.%Y")
-print(date)
+dates = []
+# От шести дней назад до сегодняшнего дня включительно.
+for days_ago in range(6, -1, -1):
+    day = today - timedelta(days=days_ago)
+    dates.append(day.strftime("%d.%m.%Y"))
+print(dates)
 
 url = "https://www.cbr.ru/currency_base/daily/"
 # Имена параметров взяты из формы выбора даты на сайте ЦБ.
 params = {
     "UniDbQuery.Posted": "True",
-    "UniDbQuery.To": date
+    "UniDbQuery.To": dates[0]  # Сначала проверим самый ранний день.
 }
 response = requests.get(url, params=params, timeout=10)
 response.raise_for_status()
