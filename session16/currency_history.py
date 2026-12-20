@@ -37,4 +37,9 @@ def get_rate(date):
     raise SystemExit(f"За {date} нет кода {currency}")
 
 
-print(dates[0], currency, get_rate(dates[0]))
+# У даты и её курса одинаковый индекс. В выходные курс может повторяться.
+values = []
+for date in dates:
+    value = get_rate(date)
+    values.append(value)
+    print(date, currency, value)
