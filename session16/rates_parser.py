@@ -46,3 +46,13 @@ for row in rows:
 
 print("Валют найдено", len(rates))
 print("Одна иена в рублях", rates.get("JPY"))
+
+# Сохраняем рядом со скриптом. При повторном запуске файл обновляется.
+path = Path(__file__).with_name("currency_rates.csv")
+with path.open("w", encoding="utf-8-sig", newline="") as file:
+    writer = csv.writer(file, delimiter=";")
+    writer.writerow(["Код", "Рублей за единицу"])
+    for code, value in rates.items():
+        # Запятая нужна для таблиц с русскими настройками.
+        writer.writerow([code, str(round(value, 6)).replace(".", ",")])
+print("Таблица сохранена", path)
