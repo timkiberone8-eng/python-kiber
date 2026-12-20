@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250">
+<defs><linearGradient id="fade"><stop stop-color="#123d36"/><stop offset="1" stop-color="#123d36" stop-opacity="0"/></linearGradient></defs>
+<circle cx="322" cy="106" r="72" fill="#ffda80"/>
+<path fill="#377569" d="M0 198 105 93 141 125 205 52 330 173 410 85 450 140V250H0"/>
+<path fill="#a2d8be" d="m168 94 37-42 44 43-34-16-9 12-10-10Z"/>
+<path fill="#215a50" d="M0 230 130 136 218 188 306 101 440 184V250H0"/>
+<path fill="#0c302f" d="M0 241 Q160 208 225 169T340 147L440 204V250H0"/>
+<path d="M145 260C310 204 354 220 266 193S314 166 306 133" fill="none" stroke="#ffe28d" stroke-width="4" stroke-dasharray="7 7"/>
+<g fill="#ffe28d"><circle cx="250" cy="185" r="6"/><circle cx="282" cy="222" r="6"/><path d="M89 35l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM402 44l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+<path stroke="#102e2a" stroke-width="5" d="M306 121V56"/><path fill="#d94828" d="M308 55l48 14-48 15Z"/>
+<path fill="#071f20" d="M330 250l47-78-21 7 28-53 28 53-19-7 47 78ZM44 250l48-85-20 8 28-58 28 58-19-8 43 85Z"/>
+<path fill="url(#fade)" d="M0 0H120V250H0Z"/>
+</svg>
