@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин героя · Практика Python</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ec;color:#172f2b;font:17px/1.55 system-ui,sans-serif}
+main{width:min(740px,94%);margin:28px auto 60px}
+header,section{border-radius:20px;padding:clamp(16px,4vw,32px);margin-bottom:16px}
+header{background:#123d36;color:white}
+section{background:white;border:1px solid #dcded5}
+h1,h2{line-height:1.15;margin:0 0 16px;letter-spacing:-.03em}
+h1{font-size:clamp(30px,6vw,48px);margin-top:12px}
+h2{font-size:25px}
+header b,header a{color:#ffe28d}
+header b{font-size:14px;letter-spacing:.08em}
+header a{display:inline-block;padding:8px 0}
+p{margin:10px 0}
+ol,ul{padding-left:24px;margin-bottom:0}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #e1e6de}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+th{font-size:15px;color:#49635b}
+code,pre{font:0.94em/1.6 Consolas,monospace}
+code{background:#edf3ef;padding:2px 4px;border-radius:4px}
+pre{background:#142e2b;color:#fff4c9;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+details{border-top:1px solid #dce5df}
+summary{cursor:pointer;color:#12604d;font-weight:650;padding:14px 0}
+summary:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #d18019;outline-offset:3px}
+#tips{scroll-margin-top:12px}
+@media(max-width:480px){main{margin-top:10px}pre{font-size:13px;padding:10px}}
+</style>
+<main>
+<header>
+<b>PYTHON &nbsp; / &nbsp; ПРАКТИКА</b>
+<h1>Магазин героя</h1>
+<p>У героя <strong>100 золотых монет</strong>. Напиши программу, в которой он сможет выбрать один предмет и узнать, сколько денег у него останется.</p>
+<a href="#tips">Открыть шпаргалку ↓</a>
+</header>
+<section>
+<h2>Что продаётся в магазине</h2>
+<table aria-label="Товары магазина">
+<tr><th>№</th><th>Предмет</th><th>Монеты</th></tr>
+<tr><td>1</td><td>Меч</td><td>50</td></tr>
+<tr><td>2</td><td>Щит</td><td>30</td></tr>
+<tr><td>3</td><td>Зелье здоровья</td><td>15</td></tr>
+<tr><td>4</td><td>Лук</td><td>70</td></tr>
+<tr><td>5</td><td>Корона короля</td><td>150</td></tr>
+</table>
+</section>
+<section>
+<h2>Твоя задача</h2>
+<p>Создай файл <code>shop.py</code>. Для первого запуска хватит одного меча. Когда покупка заработает, добавь остальные предметы.</p>
+<ol>
+<li>Сохрани количество монет в переменной. Покажи игроку его баланс и список товаров с номерами и ценами.</li>
+<li>Попроси ввести номер предмета. Определи, что выбрал игрок и сколько это стоит.</li>
+<li>Если денег хватает, вычти цену из баланса. Покажи название покупки и остаток монет.</li>
+<li>Если денег мало, скажи об этом. Баланс должен остаться прежним.</li>
+</ol>
+</section>
+<section>
+<h2>Проверь себя</h2>
+<p>Каждый раз запускай программу заново.</p>
+<ul>
+<li>Введи <strong>1</strong>. Куплен меч, осталось 50 монет.</li>
+<li>Введи <strong>5</strong>. На корону не хватило денег, осталось 100 монет.</li>
+<li>Временно поставь начальный баланс <strong>30</strong> и выбери щит. Покупка должна пройти, останется 0 монет. Потом верни 100.</li>
+</ul>
+</section>
+<section id="tips">
+<h2>Шпаргалка по Python</h2>
+<p>Открой нужную подсказку. Каждый пример можно запустить отдельно в файле <code>test.py</code>.</p>
+<details><summary>Как сохранить число и показать его на экране?</summary>
+<pre>level = 3
+print(f"Твой уровень — {level}")</pre>
+<p>Знак <code>=</code> записывает значение в переменную. Буква <code>f</code> перед кавычками позволяет подставить значение в текст через фигурные скобки.</p></details>
+<details><summary>Как получить число от игрока?</summary>
+<pre>text = input("Сколько шагов? ")
+steps = int(text)
+print(steps + 1)</pre>
+<p><code>input()</code> возвращает текст. <code>int()</code> превращает запись целого числа в число. Попробуй ввести 4. На экране появится 5.</p></details>
+<details><summary>Как выбрать один из нескольких вариантов?</summary>
+<pre>door = 2
+if door == 1:
+    print("Лес")
+elif door == 2:
+    print("Пещера")
+else:
+    print("Дверь закрыта")</pre>
+<p><code>==</code> проверяет равенство. <code>elif</code> проверяет следующий вариант, а <code>else</code> сработает, если ничего не подошло. После двоеточия сделай отступ в четыре пробела на следующей строке.</p></details>
+<details><summary>Как проверить, достаточно ли очков?</summary>
+<pre>score = 10
+if score &gt;= 10:
+    print("Новый уровень!")</pre>
+<p><code>&gt;=</code> означает «больше или равно». Что изменится, если убрать знак равенства?</p></details>
+<details><summary>Как уменьшить значение переменной?</summary>
+<pre>energy = 20
+energy -= 3
+print(energy)</pre>
+<p><code>energy -= 3</code> означает то же самое, что <code>energy = energy - 3</code>. Теперь энергии 17.</p></details>
+</section>
+<section>
+<h2>★ Если хочется посложнее</h2>
+<p>Разреши несколько покупок подряд. По номеру 0 игрок выходит из магазина. Попробуй сохранить купленные предметы в списке и показать их при выходе.</p>
+<details><summary>Как повторять действие до команды выхода?</summary>
+<pre>while True:
+    word = input("Слово или 0? ")
+    if word == "0":
+        break
+    print(word)</pre>
+<p><code>while True</code> повторяет действия, <code>break</code> завершает цикл. Здесь сравниваем с текстом <code>"0"</code>, потому что не использовали <code>int()</code>.</p></details>
+<details><summary>Как добавить запись в список?</summary>
+<pre>places = []
+places.append("Лес")
+places.append("Замок")
+print(places)</pre>
+<p><code>[]</code> создаёт пустой список. Метод <code>append()</code> добавляет один элемент в конец.</p></details>
+</section>
+</main>
+</html>
