@@ -19,4 +19,8 @@ soup = BeautifulSoup(html, "html.parser")
 table = soup.find("table", class_="data")
 if table is None:
     raise SystemExit("Таблица не найдена. Проверь HTML и класс таблицы.")
-print(table.find("tr"))  # Смотрим названия столбцов.
+
+# tr — строка таблицы. В число строк входит и шапка.
+rows = table.find_all("tr")
+print(len(rows))
+print(rows[1])  # Первая валюта после шапки.
