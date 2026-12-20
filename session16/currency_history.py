@@ -1,3 +1,5 @@
+import csv
+from pathlib import Path
 from datetime import datetime, timedelta
 
 import requests
@@ -43,3 +45,13 @@ for date in dates:
     value = get_rate(date)
     values.append(value)
     print(date, currency, value)
+
+# Отдельный файл для недели. При запуске заменяем его целиком.
+path = Path(__file__).with_name("currency_history.csv")
+with path.open("w", encoding="utf-8-sig", newline="") as file:
+    writer = csv.writer(file, delimiter=";")
+    writer.writerow(["День", "Код", "Рублей за единицу"])
+    # zip соединяет первую дату с первым курсом, вторую со вторым и так далее.
+    for date, value in zip(dates, values):
+        writer.writerow([date, currency, str(round(value, 6)).replace(".", ",")])
+print("Таблица сохранена", path)
