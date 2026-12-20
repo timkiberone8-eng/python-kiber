@@ -56,3 +56,12 @@ with path.open("w", encoding="utf-8-sig", newline="") as file:
         # Запятая нужна для таблиц с русскими настройками.
         writer.writerow([code, str(round(value, 6)).replace(".", ",")])
 print("Таблица сохранена", path)
+
+# Меняй сумму и код. Делим рубли на стоимость одной единицы валюты.
+rubles = 1000
+currency = "JPY"
+if currency in rates:
+    result = rubles / rates[currency]
+    print(rubles, "рублей =", round(result, 2), currency)
+else:
+    print("Нет такого кода в таблице", currency)
