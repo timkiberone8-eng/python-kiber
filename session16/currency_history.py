@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 from datetime import datetime, timedelta
 
+import matplotlib.pyplot as plt
 import requests
 from bs4 import BeautifulSoup
 
@@ -55,3 +56,15 @@ with path.open("w", encoding="utf-8-sig", newline="") as file:
     for date, value in zip(dates, values):
         writer.writerow([date, currency, str(round(value, 6)).replace(".", ",")])
 print("Таблица сохранена", path)
+
+# По горизонтали идут дни по порядку, по вертикали — рубли за одну единицу.
+plt.figure(figsize=(10, 5))
+plt.plot(dates, values, marker="o")
+plt.title(f"Курс {currency} за 7 дней")
+plt.xlabel("День")
+plt.ylabel(f"Рублей за 1 {currency}")
+plt.grid(alpha=0.3)
+plt.xticks(rotation=30)
+plt.tight_layout()  # Оставляем место для подписей.
+plt.savefig(path.with_suffix(".png"))  # Сохраняем картинку до открытия окна.
+plt.show()
