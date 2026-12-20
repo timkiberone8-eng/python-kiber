@@ -35,4 +35,7 @@ for row in rows:
     # Количество единиц может содержать пробелы. В цене меняем запятую на точку.
     units = int("".join(cells[2].get_text().split()))
     price = float(cells[4].get_text(strip=True).replace(",", "."))
-    print(code, name, units, price)
+
+    # Если за 100 единиц дают 60 рублей, одна стоит 60 / 100 = 0,6 рубля.
+    value = price / units
+    print(code, name, round(value, 6))
