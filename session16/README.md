@@ -1,6 +1,6 @@
 # Занятие 16 · Парсер валют
 
-Открой **код** нужного шага и продолжай в своём файле kurs_valut.py. По ссылке «Изменения» видно, какие строки добавились или исчезли. В папке main лежит последний шаг.
+Открой **код** нужного шага и продолжай в своём файле kurs_valut.py. По ссылке «Изменения» видно, какие строки добавились или исчезли. Для шагов 14–19 открой [историю курса](#history) и создай отдельный файл.
 
 [Курсы Банка России](https://www.cbr.ru/currency_base/daily/) · [Урок 23](https://drive.google.com/file/d/1y25ovZdRwISnjDnWN5Nnw52TDB82BVOx/view)
 
@@ -40,6 +40,27 @@ html = Path(__file__).with_name("rates.html").read_text(encoding="utf-8")
 
 В учебной таблице три валюты. За 100 иен дают 60 рублей, за одну — 0,6. На сайте числа меняются. Перед повторной записью закрой CSV в Excel.
 
-### Самостоятельно · слайд 15
+<a id="history"></a>
+## Слайд 15 · История курса за семь дней
 
-Сохрани значения одной валюты за несколько дат в отдельном файле с датой курса. Построй график по этим точкам. Файл currency_rates.csv хранит только последний запуск.
+Создай рядом с kurs_valut.py новый файл **currency_history.py**. В нём продолжаем со шага 14. Для проверки конкретного дня на шаге 14 попробуй заменить строку с date = today.strftime(...) на date = "01.12.2026". Со следующего шага снова берём дату компьютера.
+
+| Шаг | Код | Проверка | Разница |
+|---|---|---|---|
+| 14 | [Передаём дату в запросе к ЦБ](https://github.com/timkiberone8-eng/python-kiber/blob/907b06eacd6b399703820a9ed30cedcc531b3307/session16/currency_history.py) | Открой адрес из терминала и проверь дату. | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/907b06eacd6b399703820a9ed30cedcc531b3307) |
+| 15 | [Получаем семь дат через timedelta](https://github.com/timkiberone8-eng/python-kiber/blob/c9a812e5d1d869588d539fbc5cbf916f2a6f9503/session16/currency_history.py) | Почему начинаем с 6 и заканчиваем нулём? | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/c9a812e5d1d869588d539fbc5cbf916f2a6f9503) |
+| 16 | [Находим курс USD за один день](https://github.com/timkiberone8-eng/python-kiber/blob/9fd7e4ad051486f7d87468bd06f11cf44402d3fe/session16/currency_history.py) | Сравни первую дату и курс с таблицей ЦБ. | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/9fd7e4ad051486f7d87468bd06f11cf44402d3fe) |
+| 17 | [Получаем курс за каждый из семи дней](https://github.com/timkiberone8-eng/python-kiber/blob/f5f3241388913d22d53569b7724c74a086ec152c/session16/currency_history.py) | Проверь семь строк. В выходные значения могут повторяться. | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/f5f3241388913d22d53569b7724c74a086ec152c) |
+| 18 | [Сохраняем историю в CSV](https://github.com/timkiberone8-eng/python-kiber/blob/a41c39d6950fe950b8cf09d85d0ad3562325fe53/session16/currency_history.py) | Открой currency_history.csv. В нём шапка и семь строк. | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/a41c39d6950fe950b8cf09d85d0ad3562325fe53) |
+| 19 | [Строим график в Matplotlib](https://github.com/timkiberone8-eng/python-kiber/blob/81308a1ed71f73e59e13c4a45d724a2f08b716ab/session16/currency_history.py) | Сравни первую и последнюю точки с CSV. | [Изменения](https://github.com/timkiberone8-eng/python-kiber/commit/81308a1ed71f73e59e13c4a45d724a2f08b716ab) |
+
+Перед шагом 19 установи Matplotlib в тот же Python, которым запускаешь скрипт.
+
+```sh
+python -m pip install matplotlib
+python currency_history.py
+```
+
+С шага 17 программа делает семь запросов к ЦБ. Для каждого календарного дня берём курс, действующий в этот день. Одинаковые значения на соседних датах возможны. В CSV и на графике подписан день запроса к таблице курсов, который может отличаться от даты вступления курса в силу.
+
+Закрой CSV в Excel перед повторным запуском. Каждый запуск шага 19 обновляет currency_history.csv и currency_history.png рядом со скриптом. Для самостоятельной проверки замени USD на JPY и объясни, почему нужно учитывать номинал.
