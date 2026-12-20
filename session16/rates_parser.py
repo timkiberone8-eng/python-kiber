@@ -14,4 +14,9 @@ html = response.text
 
 # Разбираем строку HTML, чтобы искать элементы по тегам.
 soup = BeautifulSoup(html, "html.parser")
-print(soup.title.get_text(strip=True))  # Убираем теги и пробелы по краям.
+
+# Ищем первую таблицу с классом data. class — служебное слово Python.
+table = soup.find("table", class_="data")
+if table is None:
+    raise SystemExit("Таблица не найдена. Проверь HTML и класс таблицы.")
+print(table.find("tr"))  # Смотрим названия столбцов.
