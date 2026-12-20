@@ -1,3 +1,6 @@
+import csv
+from pathlib import Path
+
 import requests
 from bs4 import BeautifulSoup
 
@@ -22,6 +25,7 @@ if table is None:
 
 # tr — строка таблицы. В число строк входит и шапка.
 rows = table.find_all("tr")
+rates = {}  # По коду валюты сможем найти цену одной единицы.
 for row in rows:
     # В заголовке стоят th. Если ячеек td нет, переходим к следующей строке.
     cells = row.find_all("td")
@@ -38,4 +42,7 @@ for row in rows:
 
     # Если за 100 единиц дают 60 рублей, одна стоит 60 / 100 = 0,6 рубля.
     value = price / units
-    print(code, name, round(value, 6))
+    rates[code] = value
+
+print("Валют найдено", len(rates))
+print("Одна иена в рублях", rates.get("JPY"))
