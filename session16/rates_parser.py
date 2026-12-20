@@ -27,5 +27,8 @@ for row in rows:
     cells = row.find_all("td")
     if not cells:
         continue
-    print(cells)
-    break  # Для проверки достаточно одной строки.
+
+    # Нумерация с нуля. Во второй ячейке код, в четвёртой название.
+    code = cells[1].get_text(strip=True)
+    name = cells[3].get_text(strip=True)
+    print(code, name)
