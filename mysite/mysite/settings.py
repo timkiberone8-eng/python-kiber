@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'catalog'
+    'catalog',
+    'tracker.apps.TrackerConfig',  # Подключаем историю цен рядом с каталогом.
 ]
 
 MIDDLEWARE = [
