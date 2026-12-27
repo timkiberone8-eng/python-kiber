@@ -18,11 +18,16 @@ def get_rates(day):
         if len(cells) < 5:
             raise SystemExit(f"{day} · в строке меньше пяти ячеек")
         code = cells[1].get_text(strip=True)
+        if code not in codes:
+            continue
         # В номинале бывают пробелы между разрядами. Собираем цифры обратно.
         units = int("".join(cells[2].get_text().split()))
         # На странице десятичная запятая, а float ожидает точку.
         price = float(cells[4].get_text(strip=True).replace(",", "."))
-        print(code, units, price)
+        if units <= 0 or price <= 0:
+            raise SystemExit(f"{day} · проверь номинал и курс {code}")
+        # Если в строке цена ста иен, делим её на сто.
+        print(code, price / units)
 
 
 get_rates("21.12.2026")
