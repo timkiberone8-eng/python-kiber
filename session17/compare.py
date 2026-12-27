@@ -1,4 +1,6 @@
+import csv
 from datetime import date, timedelta
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 from sample import sample_html
@@ -67,3 +69,17 @@ for code in codes:
         changes[code].append(percent)
     # Берём последний процент и показываем знак и два знака после запятой.
     print(f"{code} · {changes[code][-1]:+.2f}%")
+
+# with_name меняет только имя файла. Таблица окажется рядом с программой.
+path = Path(__file__).with_name("practice_week.csv")
+# utf-8-sig помогает Excel распознать кириллицу. Переносами строк управляет csv.
+with path.open("w", encoding="utf-8-sig", newline="") as file:
+    writer = csv.writer(file, delimiter=";")
+    writer.writerow(["День запроса", "Код", "Рублей за единицу", "К первому дню, %"])
+    # enumerate даёт и дату, и её номер. По этому номеру берём курс и процент.
+    for i, day in enumerate(dates):
+        for code in codes:
+            rate = f"{history[code][i]:.6f}".replace(".", ",")
+            change = f"{changes[code][i]:.2f}".replace(".", ",")
+            writer.writerow([day, code, rate, change])
+print("Таблица сохранена", path)
