@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from bs4 import BeautifulSoup
 from sample import sample_html
 
@@ -34,4 +36,12 @@ def get_rates(day):
     return rates
 
 
-print(get_rates("21.12.2026"))
+end = date(2026, 12, 27)
+dates = []
+# Идём от шести дней назад к нулю. Правая граница range не входит в результат.
+for days_ago in range(6, -1, -1):
+    day = end - timedelta(days=days_ago)
+    dates.append(day.strftime("%d.%m.%Y"))
+
+for day in dates:
+    print(day, get_rates(day))
