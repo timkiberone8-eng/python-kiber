@@ -2,6 +2,7 @@ import csv
 from datetime import date, timedelta
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 from bs4 import BeautifulSoup
 from sample import sample_html
 
@@ -83,3 +84,22 @@ with path.open("w", encoding="utf-8-sig", newline="") as file:
             change = f"{changes[code][i]:.2f}".replace(".", ",")
             writer.writerow([day, code, rate, change])
 print("Таблица сохранена", path)
+
+plt.figure(figsize=(10, 5))
+markers = ["o", "s", "^", "D"]
+for i, code in enumerate(codes):
+    # Остаток от деления позволяет снова брать первый маркер, когда закончатся формы.
+    marker = markers[i % len(markers)]
+    plt.plot(dates, changes[code], marker=marker, label=code)
+
+# По разные стороны нуля видны рост и снижение относительно первого дня.
+plt.axhline(0, color="gray", linestyle="--")
+plt.title("Учебные данные · изменение курса к первому дню")
+plt.ylabel("Изменение, %")
+plt.xticks(rotation=25)
+plt.grid(alpha=0.25)
+plt.legend()  # Подписи возьмутся из label каждой линии.
+plt.tight_layout()
+# Меняем расширение CSV на PNG и сохраняем рисунок до открытия окна.
+plt.savefig(path.with_suffix(".png"), dpi=140)
+plt.show()
