@@ -43,5 +43,14 @@ for days_ago in range(6, -1, -1):
     day = end - timedelta(days=days_ago)
     dates.append(day.strftime("%d.%m.%Y"))
 
+history = {}
+for code in codes:
+    history[code] = []  # Каждой валюте нужен свой список.
+
 for day in dates:
-    print(day, get_rates(day))
+    # В одной таблице уже есть все коды. Загружаем её до цикла по валютам.
+    rates = get_rates(day)
+    for code in codes:
+        history[code].append(rates[code])
+
+print(history)
