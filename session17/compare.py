@@ -11,6 +11,7 @@ def get_rates(day):
     if table is None:
         raise SystemExit(f"За {day} таблица не найдена")
 
+    rates = {}
     for row in table.find_all("tr"):
         cells = row.find_all("td")
         if not cells:
@@ -27,7 +28,10 @@ def get_rates(day):
         if units <= 0 or price <= 0:
             raise SystemExit(f"{day} · проверь номинал и курс {code}")
         # Если в строке цена ста иен, делим её на сто.
-        print(code, price / units)
+        rates[code] = price / units
+
+    # Вернём весь словарь после цикла. Внутри цикла вышли бы на первой валюте.
+    return rates
 
 
-get_rates("21.12.2026")
+print(get_rates("21.12.2026"))
