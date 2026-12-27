@@ -56,4 +56,10 @@ for day in dates:
             raise SystemExit(f"{day} · нет кода {code}")
         history[code].append(rates[code])
 
-print(history)
+for code in codes:
+    values = history[code]
+    # Индекс -1 берёт последний курс. Делим прирост на цену в начале недели.
+    start = values[0]
+    percent = (values[-1] - start) / start * 100
+    # Плюс показывает направление, .2f оставляет два знака только при выводе.
+    print(f"{code} · {percent:+.2f}%")
