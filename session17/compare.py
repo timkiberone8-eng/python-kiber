@@ -1,0 +1,28 @@
+from bs4 import BeautifulSoup
+from sample import sample_html
+
+codes = ["USD", "EUR", "JPY"]
+
+
+def get_rates(day):
+    html = sample_html(day)
+    soup = BeautifulSoup(html, "html.parser")
+    table = soup.find("table", class_="data")
+    if table is None:
+        raise SystemExit(f"За {day} таблица не найдена")
+
+    for row in table.find_all("tr"):
+        cells = row.find_all("td")
+        if not cells:
+            continue  # У шапки таблицы есть th, но нет ячеек td.
+        if len(cells) < 5:
+            raise SystemExit(f"{day} · в строке меньше пяти ячеек")
+        code = cells[1].get_text(strip=True)
+        # В номинале бывают пробелы между разрядами. Собираем цифры обратно.
+        units = int("".join(cells[2].get_text().split()))
+        # На странице десятичная запятая, а float ожидает точку.
+        price = float(cells[4].get_text(strip=True).replace(",", "."))
+        print(code, units, price)
+
+
+get_rates("21.12.2026")
