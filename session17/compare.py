@@ -4,13 +4,33 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from bs4 import BeautifulSoup
-from sample import sample_html
 
+ONLINE = False
 codes = ["USD", "EUR", "JPY"]
 
 
+def load_html(day):
+    if not ONLINE:
+        from sample import sample_html
+        return sample_html(day)
+
+    import requests
+
+    # params добавит дату в адрес. Один вызов функции получает одну таблицу.
+    url = "https://www.cbr.ru/currency_base/daily/"
+    params = {"UniDbQuery.Posted": "True", "UniDbQuery.To": day}
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()  # Проверяем ответ до разбора HTML.
+    except requests.RequestException as error:
+        raise SystemExit(f"Не удалось получить {day}. Верни ONLINE = False. {error}") from error
+    response.encoding = "utf-8"
+    return response.text
+
+
 def get_rates(day):
-    html = sample_html(day)
+    # Источник изменился, а разбор таблицы остался прежним.
+    html = load_html(day)
     soup = BeautifulSoup(html, "html.parser")
     table = soup.find("table", class_="data")
     if table is None:
@@ -39,7 +59,7 @@ def get_rates(day):
     return rates
 
 
-end = date(2026, 12, 27)
+end = date.today() if ONLINE else date(2026, 12, 27)
 dates = []
 # Идём от шести дней назад к нулю. Правая граница range не входит в результат.
 for days_ago in range(6, -1, -1):
@@ -72,7 +92,9 @@ for code in codes:
     print(f"{code} · {changes[code][-1]:+.2f}%")
 
 # with_name меняет только имя файла. Таблица окажется рядом с программой.
-path = Path(__file__).with_name("practice_week.csv")
+# Оставляем учебную таблицу на месте при загрузке реальных курсов.
+name = "cbr_week" if ONLINE else "practice_week"
+path = Path(__file__).with_name(name + ".csv")
 # utf-8-sig помогает Excel распознать кириллицу. Переносами строк управляет csv.
 with path.open("w", encoding="utf-8-sig", newline="") as file:
     writer = csv.writer(file, delimiter=";")
@@ -94,7 +116,8 @@ for i, code in enumerate(codes):
 
 # По разные стороны нуля видны рост и снижение относительно первого дня.
 plt.axhline(0, color="gray", linestyle="--")
-plt.title("Учебные данные · изменение курса к первому дню")
+source = "ЦБ РФ" if ONLINE else "Учебные данные"
+plt.title(f"{source} · изменение курса к первому дню")
 plt.ylabel("Изменение, %")
 plt.xticks(rotation=25)
 plt.grid(alpha=0.25)
