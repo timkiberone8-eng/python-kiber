@@ -51,6 +51,9 @@ for day in dates:
     # В одной таблице уже есть все коды. Загружаем её до цикла по валютам.
     rates = get_rates(day)
     for code in codes:
+        # Если пропустить день только у одной валюты, её значения сдвинутся.
+        if code not in rates:
+            raise SystemExit(f"{day} · нет кода {code}")
         history[code].append(rates[code])
 
 print(history)
