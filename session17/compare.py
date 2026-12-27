@@ -56,10 +56,14 @@ for day in dates:
             raise SystemExit(f"{day} · нет кода {code}")
         history[code].append(rates[code])
 
+changes = {}
 for code in codes:
     values = history[code]
-    # Индекс -1 берёт последний курс. Делим прирост на цену в начале недели.
+    # У каждой валюты свой старт. Он один и тот же для всех семи её точек.
     start = values[0]
-    percent = (values[-1] - start) / start * 100
-    # Плюс показывает направление, .2f оставляет два знака только при выводе.
-    print(f"{code} · {percent:+.2f}%")
+    changes[code] = []
+    for value in values:
+        percent = (value - start) / start * 100
+        changes[code].append(percent)
+    # Берём последний процент и показываем знак и два знака после запятой.
+    print(f"{code} · {changes[code][-1]:+.2f}%")
