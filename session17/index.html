@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три валюты за неделю · Практика Python</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1000px;background:#f7f7f2;color:#152f33;font:18px/1.53 system-ui,sans-serif;padding:26px 5% 70px}
+header{display:flex;align-items:center;justify-content:space-between;font:700 13px/1.5 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#25615d}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.07;letter-spacing:-.04em;margin-top:27px;max-width:770px}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.02em}
+section{margin-top:24px;padding:24px 0;border-top:1px solid #c5d3d0}
+a,summary{color:#006763;font-weight:650}
+button,summary{cursor:pointer;min-height:44px}
+button{color:#184448;border:1px solid #b1c7c5;border-radius:12px;padding:8px 15px;background:#fff;font:650 16px system-ui}
+button[aria-pressed=true]{color:white;background:#143d40;border-color:#143d40}
+:focus-visible{outline:3px solid #b74608;outline-offset:3px}
+code,pre{font:0.94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+code{background:#e2eeea;padding:1px 5px;border-radius:5px}
+pre{background:#15373b;color:#fff;padding:14px 18px;white-space:pre-wrap;border-radius:12px}
+.card{background:white;border-radius:22px;border:1px solid #d6dfdc;padding:22px;margin-top:24px}
+.switch{display:flex;gap:6px;flex-wrap:wrap}
+svg{display:block;width:100%;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.legend div{padding:10px 12px;border-radius:10px;background:#f2f6f7}
+.legend strong{display:block;color:#162728;font-size:23px}
+input{width:100%;accent-color:#006763;height:28px;cursor:pointer;margin:8px 0 0}
+label{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+small,.note{font-size:15px;color:#425962}
+.note{margin:10px 0 0}
+summary{padding:8px 0}
+details p{padding:4px 14px;border-left:3px solid #a1c9bf}
+li{margin:10px 0}
+footer{padding-top:18px;border-top:2px solid #1a514f}
+@media(max-width:580px){body{padding:18px 14px 40px;font-size:17px}.card{padding:12px}.legend{gap:4px}.legend div{padding:6px;font-size:14px}.legend strong{font-size:17px}button{padding:6px 9px;font-size:14px}header{font-size:11px}h2{font-size:23px}section{margin-top:14px;padding:18px 0}}
+
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.quick a,.jump a,.step a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border-radius:10px;text-decoration:none;background:#dcece7;color:#134e49;font-size:16px}
+.quick a:first-child{color:#fff;background:#153d40}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 17px}
+.jump a{padding:7px 10px;background:#fff;border:1px solid #c5d6d3;font-size:15px}
+.quick a:hover,.step a:hover,.jump a:hover{text-decoration:underline}
+section{margin:12px 0 30px;padding:24px 0 0;scroll-margin-top:8px}
+.step{display:flex;gap:6px;margin:11px 0;align-items:stretch}
+.step a:first-child{flex:1}
+.step a:last-child{background:transparent;text-decoration:underline}
+.kicker{font-size:14px;color:#22645d;letter-spacing:1px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+nav a:focus-visible,a:focus-visible{outline:3px solid #b74608;outline-offset:3px}
+.endnav{margin:20px 0 4px;display:flex;justify-content:space-between;gap:10px}
+.endnav a{min-height:44px;padding:8px 0}
+@media(max-width:520px){.step a{font-size:15px;padding:8px}.quick a{font-size:15px}}
+header a{padding:8px 0}
+.jump{display:grid;grid-template-columns:repeat(6,1fr);margin:7px 0 16px}
+.jump a{padding:5px 2px;justify-content:center;text-align:center;font-size:clamp(13px,1.9vw,15px)}
+@media(max-width:670px){.jump{grid-template-columns:repeat(3,1fr)}h1{margin-top:18px}.card{margin-top:17px}}
+@media(max-width:360px){.jump a{font-size:12px}}
+</style>
+<body><header><a href="https://github.com/timkiberone8-eng/python-kiber/tree/main/session17">Все шаги ↗</a><span>21–27 декабря 2026</span></header><nav class="jump" id="menu" aria-label="Экраны занятия"><a href="#start">1 · Старт</a><a href="#slide-2">2 · Курс</a><a href="#slide-3">3 · Неделя</a><a href="#slide-4">4 · Проценты</a><a href="#slide-5">5 · График</a><a href="#slide-6">6 · ЦБ</a></nav>
+<h1 id="slide-1">Какая валюта выросла сильнее за неделю?</h1>
+<p>Доллар прибавил 1,80 ₽, а иена всего 3 копейки. Сделай прогноз, затем переключи график на проценты. Что изменилось?</p>
+<div class="card">
+<div class="switch" role="group" aria-label="Единицы графика"><button aria-pressed="true" id="rub">₽ за единицу</button><button aria-pressed="false" id="pct">% к первому дню</button></div>
+<svg id="plot" role="img" aria-label="Курсы за семь дней"></svg>
+<div class="legend" id="values" aria-live="polite"></div>
+<label for="day">День сравнения <b id="date"></b></label>
+<input id="day" type="range" min="0" max="6" step="1" value="6">
+<p class="note">В графике и sample.py — вымышленные курсы. Этот пример остаётся прежним, когда ты меняешь Python-код.</p>
+</div>
+<section id="start">
+<div class="kicker">Экран 1 из 6 · Старт</div>
+<h2>Запусти первый день</h2>
+<p>Создай новую папку и сохрани в неё оба файла. Открой эту папку в VS Code. В <code>sample.py</code> уже есть учебные таблицы. Пиши код в <code>compare.py</code>.</p>
+<div class="quick"><a href="compare.py" download>Скачать compare.py</a><a href="sample.py" download>Скачать sample.py</a></div>
+<pre>python compare.py</pre>
+<p>Сравни вывод с <a href="week/21.12.2026.html">таблицей за 21 декабря</a>. Что значат два числа после JPY?</p>
+<details><summary>Если библиотека не найдена</summary><p>Проверь выбранный интерпретатор. Для первых шагов достаточно beautifulsoup4, дальше понадобятся ещё две библиотеки.</p><pre>python -m pip install beautifulsoup4 matplotlib requests</pre></details>
+<p class="note">Ссылки с номерами открывают весь файл на этом шаге. «Изменения» покажут, что поменялось.</p>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/fd7e59f91602c7356b024bcfe02a7e6f25e1e57f/session17/compare.py">20 · Разбираем таблицу за один день</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/fd7e59f91602c7356b024bcfe02a7e6f25e1e57f" aria-label="Изменения шага 20">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="#slide-2">Далее · Цена одной единицы →</a></div></section>
+<section id="slide-2"><div class="kicker">Экран 2 из 6 · Один день</div>
+<h2>Сколько стоит одна иена?</h2>
+<p>Один доллар стоит 90 рублей, сто иен — 60 рублей. В каких единицах хранить числа, чтобы стоимость всегда можно было умножить на количество?</p>
+<p>Оставь только коды из <code>codes</code>. Верни один словарь с ценой единицы каждой валюты. Сравни его с исходной таблицей.</p>
+<details><summary>Появилась только одна валюта?</summary><p>Проследи, когда Python доходит до return. Успел ли цикл перейти ко второй строке?</p></details>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/c75f559a48527831d7c7ef399a15e62fc01f4368/session17/compare.py">21 · Отбираем три кода и учитываем номинал</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/c75f559a48527831d7c7ef399a15e62fc01f4368" aria-label="Изменения шага 21">Изменения</a></div>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/60e9487e452eb6fa0b12b5ceb7b297ec07df152a/session17/compare.py">22 · Возвращаем словарь за день</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/60e9487e452eb6fa0b12b5ceb7b297ec07df152a" aria-label="Изменения шага 22">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="#slide-3">Далее · Из семи таблиц в три списка →</a></div></section>
+<section id="slide-3"><div class="kicker">Экран 3 из 6 · История</div>
+<h2>Сколько страниц нужно открыть?</h2>
+<p>Сравни <a href="week/21.12.2026.html">21 декабря</a> и <a href="week/22.12.2026.html">22 декабря</a>. Иена переехала на другую строку. Что осталось прежним?</p>
+<pre>День 1    USD    EUR    JPY
+День 2    EUR    JPY    USD</pre>
+<p>Создай отдельный список для каждого кода. Загрузи каждую таблицу один раз. В конце проверь длину списков и попробуй подставить XYZ вместо JPY.</p>
+<details><summary>Как проверить число загрузок?</summary><p>Временно добавь print(day) в начало get_rates. Важно, где вызвана функция относительно цикла по валютам.</p></details>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/3ae8aa573fbd5ebc614470b61e3739aa6883a7d7/session17/compare.py">23 · Получаем семь дат по порядку</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/3ae8aa573fbd5ebc614470b61e3739aa6883a7d7" aria-label="Изменения шага 23">Изменения</a></div>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/0c85863e887f1fee9a72eedcc1c0b731d2c0166c/session17/compare.py">24 · Раскладываем курсы по спискам</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/0c85863e887f1fee9a72eedcc1c0b731d2c0166c" aria-label="Изменения шага 24">Изменения</a></div>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/4182e597ac5d62e2f412efe51ff040ded6b859c4/session17/compare.py">25 · Проверяем пропавший код</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/4182e597ac5d62e2f412efe51ff040ded6b859c4" aria-label="Изменения шага 25">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="#slide-4">Далее · Изменение к первому дню →</a></div></section>
+<section id="slide-4"><div class="kicker">Экран 4 из 6 · Одна точка отсчёта</div>
+<h2>Почему три копейки могут оказаться больше рубля?</h2>
+<p>Если курс был 50 ₽ и стал 55 ₽, прибавка равна 5 ₽. Какую часть от начальной цены составляют эти пять рублей?</p>
+<details><summary>Разобрать пример</summary><pre>(55 − 50) / 50 × 100 = +10 %</pre><p>Сначала вычти старт, затем подели разность на старт. Для каждой валюты возьми её собственное первое значение. Округляй при выводе.</p></details>
+<p>Проверь первый и третий дни. <a href="#slide-1">Сравни с графиком</a> в режиме процентов.</p>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/fd15866b031c4a76e3b2f4ebfdb51614a6f557ae/session17/compare.py">26 · Сравниваем последний день с первым</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/fd15866b031c4a76e3b2f4ebfdb51614a6f557ae" aria-label="Изменения шага 26">Изменения</a></div>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/e9c1d29119a0a770449e8049f605e1f3536c2d78/session17/compare.py">27 · Считаем проценты для каждой точки</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/e9c1d29119a0a770449e8049f605e1f3536c2d78" aria-label="Изменения шага 27">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="#slide-5">Далее · CSV и график →</a></div></section>
+<section id="slide-5"><div class="kicker">Экран 5 из 6 · Результат</div>
+<h2>Найди одну точку в трёх местах</h2>
+<p>Выбери код и дату. Покажи исходную цену, строку CSV и точку на своей линии. Объясни, откуда взялся знак процента.</p>
+<p><b>Самостоятельно.</b> Добавь CNY только в список кодов. До запуска предскажи число загрузок, строк и линий. Сверь цену с <a href="week/27.12.2026.html">последней таблицей</a>.</p>
+<details><summary>Линии есть, но непонятно, где какая?</summary><p>Передай label при каждом вызове plot. Вызови legend после цикла. Проверь форму маркеров и подпись оси.</p></details>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/c791bffcb5f21882770c9d64608248ec4781b57d/session17/compare.py">28 · Записываем дату, код, цену и процент в CSV</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/c791bffcb5f21882770c9d64608248ec4781b57d" aria-label="Изменения шага 28">Изменения</a></div>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/fd806e042d4963ee55d671d7cef89251abd82dd2/session17/compare.py">29 · Строим три линии на одном графике</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/fd806e042d4963ee55d671d7cef89251abd82dd2" aria-label="Изменения шага 29">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="#slide-6">Далее · Проверка с ЦБ →</a></div></section>
+<section id="slide-6"><div class="kicker">Экран 6 из 6 · Проверка</div>
+<h2>Что будет на настоящих данных?</h2>
+<p>Верни три валюты. Сначала запусти шаг 30 с <code>ONLINE = False</code>. Затем поставь <code>True</code> и запусти один раз. Будут загружены семь дней по дату на компьютере.</p>
+<p>Сверь цену за одну иену с <a href="https://www.cbr.ru/currency_base/daily/">таблицей Банка России</a> на выбранную дату. Совпадают ли день запроса и дата действия курса? Что скажешь о неделе, если все линии закончатся ниже нуля?</p>
+<details><summary>Сеть недоступна?</summary><p>Верни ONLINE = False. Проверь, что sample.py лежит в той же папке. Открой practice_week.csv и practice_week.png.</p></details>
+<div class="step"><a href="https://github.com/timkiberone8-eng/python-kiber/blob/2b6523ef6847b777bb754a5a783018ee81b5b71c/session17/compare.py">30 · Подключаем таблицы Банка России</a><a href="https://github.com/timkiberone8-eng/python-kiber/commit/2b6523ef6847b777bb754a5a783018ee81b5b71c" aria-label="Изменения шага 30">Изменения</a></div>
+<div class="endnav"><a href="#menu">↑ К началу</a><a href="https://github.com/timkiberone8-eng/python-kiber/tree/main/session17">Все шаги ↗</a></div></section>
+<script>
+const $=id=>document.getElementById(id)
+const data=[[90,90.9,89.1,91.8,92.7,91.8,91.8],[100,102,101,99,98,97,97],[.60,.594,.612,.606,.624,.63,.63]]
+const colors=['#1f77b4','#ff7f0e','#2ca02c'],ink=['#145680','#944204','#1a661b'],names=['● USD','■ EUR','▲ JPY']
+let percent=false
+const plot=$('plot'),slider=$('day')
+function draw(){
+ const selected=Number(slider.value), w=Math.max(270,plot.clientWidth),h=w<500?220:280
+ const x=i=>36+(w-56)*i/6, y=v=>14+(h-48)*(percent?(5.5-v)/9:(110-v)/112)
+ const series=data.map(a=>a.map(v=>percent?100*(v-a[0])/a[0]:v))
+ const units=percent?' %':' ₽'
+ const label=v=>(percent&&v>0?'+':'')+v.toLocaleString('ru-RU',{maximumFractionDigits:3})+units
+ const date=(21+selected)+' декабря'
+ $('date').textContent=date
+ slider.setAttribute('aria-valuetext',date)
+ $('rub').setAttribute('aria-pressed',String(!percent))
+ $('pct').setAttribute('aria-pressed',String(percent))
+ plot.setAttribute('viewBox','0 0 '+w+' '+h)
+ plot.setAttribute('aria-label',(percent?'Изменение к первому дню в процентах':'Цена единицы в рублях')+'. Выбран день '+date)
+ let parts=[]
+ for(const v of (percent?[-3,-1,0,1,3,5]:[0,25,50,75,100])){
+   parts.push(`<path d="M32 ${y(v)} H${w-10}" stroke="${v===0?'#687a80':'#dce4e5'}"/><text x="28" y="${y(v)+4}" text-anchor="end" fill="#435860" font-size="13">${v}</text>`)
+ }
+ for(let i=0;i<7;i++)parts.push(`<text x="${x(i)}" y="${h-5}" fill="#284951" text-anchor="middle" font-size="14" font-weight="${i===selected?800:400}">${21+i}</text>`)
+ parts.push(`<path d="M${x(selected)} 10 V${h-27}" stroke="#345960" stroke-width="2" stroke-dasharray="4 4"/>`)
+ series.forEach((a,j)=>{
+  parts.push(`<polyline points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${colors[j]}" stroke-width="3.3"/>`)
+  a.forEach((v,i)=>{const r=i===selected?6:4
+  parts.push(`<g transform="translate(${x(i)} ${y(v)})" fill="${colors[j]}" stroke="white">${[`<circle r="${r}"/>`,`<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}"/>`,`<path d="M0 ${-r-1} L${r+1} ${r} H${-r-1} Z"/>`][j]}</g>`)})
+ })
+ plot.innerHTML=parts.join('')
+ $('values').innerHTML=series.map((a,j)=>`<div style="color:${ink[j]}">${names[j]}<strong>${label(a[selected])}</strong></div>`).join('')
+}
+$('pct').onclick=()=>{percent=true;draw()}
+$('rub').onclick=()=>{percent=false;draw()}
+slider.oninput=draw
+window.addEventListener('resize',draw)
+draw()
+</script>
+</body></html>
